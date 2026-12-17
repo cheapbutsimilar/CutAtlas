@@ -15,7 +15,14 @@
 gh.exe repo clone cheapbutsimilar/CutAtlas
 Set-Location -LiteralPath .\CutAtlas
 powershell.exe -NoProfile -File .\setup.ps1
+.\.venv\Scripts\python.exe -m tools.restore_catalog
+.\.venv\Scripts\python.exe -m cutatlas verify
+.\CutAtlas.cmd
 ```
+
+`tools.restore_catalog`는 새로 설치한 빈 보관함에서 한 번만 실행합니다. 빈 상태로 시작하려면 이 줄을 건너뛰세요. 영상 정보, 분류, 캐릭터와 태그로 검색 색인을 만들고, 미디어가 없는 새 PC에서는 모든 항목을 미다운로드 상태로 표시합니다. 영상마다 대표 출처 하나를 복원합니다. 원래 수집 이력, 위키 원본 표와 수동 편집 이력은 JSON에 없으므로 이후 규칙을 다시 적용하면 분류 결과가 달라질 수 있습니다.
+
+저장소의 색인은 업로드 시점의 사본입니다. 로컬에서 수집한 변경 사항은 자동으로 GitHub에 올라가지 않습니다. 앱을 사용한 뒤에는 평소처럼 `CutAtlas.cmd`만 실행하면 됩니다.
 
 ## 설치한 PC에서 실행
 
