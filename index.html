@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="dark">
+    <title>CutAtlas 열기</title>
+    <style>
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #09090b; color: #e4e4e7; font: 15px/1.6 system-ui, sans-serif }
+      main { padding: 24px; max-width: 32em }
+      h1 { font-size: 22px; letter-spacing: -.04em; margin: 0 }
+      p { color: #babac2 }
+      a, code { color: #f4f4f5 }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>CutAtlas</h1>
+      <p>보관함이 열리지 않으면 설치 폴더에서 <code>CutAtlas.cmd</code>를 실행한 뒤 아래 링크를 누르세요.</p>
+      <a href="http://127.0.0.1:8765/" id="library">로컬 보관함 열기 →</a>
+    </main>
+    <script>
+      const library = document.getElementById('library')
+      const target = new URL(library.href)
+      target.search = location.search
+      target.hash = location.hash
+      library.href = target.href
+      const icon = new Image()
+      icon.onload = () => location.replace(target.href)
+      icon.src = new URL('/mark.svg?check=' + Date.now(), target).href
+    </script>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+# Keep the exported snapshot byte-for-byte identical on Windows and Linux.
+/catalog.json -text

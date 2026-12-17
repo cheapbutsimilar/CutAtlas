@@ -1,0 +1,446 @@
+.cards {
+  display: grid;
+  --tile: 266px;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--tile), 100%), 1fr));
+}
+.cards.size1 {
+  --tile: 172px;
+}
+.cards.size2 {
+  --tile: 216px;
+}
+.cards.size4 {
+  --tile: 338px;
+}
+.cards.size5 {
+  --tile: 470px;
+}
+.wallLayout {
+  gap: 3px;
+}
+.card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  container-type: inline-size;
+}
+.cardMain {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+.cardMain:focus-visible {
+  outline: none;
+}
+.card:has(.cardMain:focus-visible)::after,
+.card.chosen:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid white;
+  box-shadow: inset 0 0 0 1px #0008;
+  pointer-events: none;
+  border-radius: 2px;
+}
+.poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 16/9;
+  width: 100%;
+  background: var(--panel);
+  overflow: hidden;
+}
+.poster img,
+.preview,
+.noPoster {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.preview {
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: none;
+}
+.preview.visible {
+  opacity: 1;
+}
+.noPoster {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.wallInfo,
+.quickActions {
+  opacity: 0;
+  transition: opacity 0.14s ease-in;
+  pointer-events: none;
+}
+.wallInfo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 12px;
+  color: white;
+  background: linear-gradient(180deg, #0005 0%, transparent 31%, #0001 44%, #000e 100%);
+}
+.wallCaption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gameBadge,
+.shotIdx,
+.gridLayout .duration,
+.badges > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #09090bd9;
+  color: var(--fg);
+  font-size: 11px;
+  padding: 3px 5px;
+  border-radius: 2px;
+  line-height: 1.15;
+}
+.duration,
+.shotIdx,
+.badges,
+.palette {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.duration {
+  white-space: nowrap;
+}
+.wallInfo .duration {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--fg);
+  text-shadow: 0 1px 2px #000;
+}
+.cardTitle {
+  word-break: keep-all;
+  font-size: 13.5px;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  font-weight: 550;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.wallInfo .cardTitle {
+  text-shadow: 0 1px 4px #000;
+}
+.quickActions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.card .quickActions > .iconBtn,
+.cardCheck,
+.card .moreActions,
+.previewMark {
+  background: #09090bd9;
+  color: #f4f4f5;
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.card .quickActions > .iconBtn:hover:not(:disabled) {
+  color: #09090b;
+  background: var(--fg);
+}
+.card .quickActions > .iconBtn:disabled {
+  opacity: 0.85;
+}
+.cardCheck {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #fffd;
+}
+.chosen .cardCheck {
+  background: var(--fg);
+  color: var(--bg);
+}
+.card .moreActions {
+  display: none;
+}
+.card .previewMark {
+  background: #09090b94;
+  display: none;
+}
+.card:has(.preview.visible) .previewMark {
+  display: inline-flex;
+}
+@media (hover: hover) {
+  .card:hover .wallInfo,
+  .card:hover .quickActions {
+    opacity: 1;
+  }
+  .card:hover .quickActions {
+    pointer-events: auto;
+  }
+}
+.card:has(:focus-visible) .wallInfo,
+.card.reveal .wallInfo,
+.card:has(:focus-visible) .quickActions,
+.card.reveal .quickActions {
+  opacity: 1;
+}
+.card:has(:focus-visible) .quickActions,
+.card.reveal .quickActions {
+  pointer-events: auto;
+}
+.card.checking .wallInfo {
+  opacity: 0;
+}
+.card.checking .poster:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0004;
+  z-index: 1;
+  pointer-events: none;
+}
+.card.chosen .poster:before {
+  display: none;
+}
+.cardCheck {
+  z-index: 2;
+}
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: hidden;
+}
+.palette > span,
+.palette button {
+  white-space: nowrap;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 11.5px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+.shotTile .palette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  transition: height 0.15s;
+}
+.shotTile .palette > span {
+  font-size: clamp(8px, 3.6cqw, 11px);
+}
+.shotTile .palette span span {
+  opacity: 0;
+}
+.shotTile .wallInfo {
+  padding-bottom: 32px;
+}
+.shotTile:is(:hover, :has(:focus-visible), .reveal) .palette {
+  height: 22px;
+}
+.shotTile:is(:hover, :has(:focus-visible), .reveal) .palette span span {
+  opacity: 1;
+}
+.gridLayout {
+  gap: 14px 12px;
+  padding: 13px 16px 16px;
+}
+.gridLayout .card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 3px;
+  transition: border-color 0.15s;
+}
+.gridLayout .card:hover {
+  border-color: #47474f;
+}
+.gridLayout .card:is(:hover, :has(:focus-visible)) .badges {
+  opacity: 0;
+}
+.gridLayout .cardMain {
+  display: flex;
+  flex-direction: column;
+}
+.gridLayout .poster {
+  flex: none;
+}
+.gridLayout .duration {
+  position: absolute;
+  bottom: 7px;
+  right: 7px;
+  gap: 6px;
+  padding: 3px 5px;
+  font-size: 12px;
+}
+.cardLocale {
+  font-size: 10px;
+  color: #d4d4d8;
+  border-right: 1px solid #ffffff52;
+  padding-right: 5px;
+}
+.badges {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.badges > span {
+  font-size: 11px;
+  font-weight: 450;
+}
+.cardDetails {
+  padding: 10px 11px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  flex: 1;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+}
+.cardDetails .cardTitle {
+  color: #ececef;
+}
+.cardMeta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  margin-top: auto;
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.cardMeta i {
+  background: var(--edge);
+  width: 1px;
+  height: 10px;
+  flex: none;
+}
+.cardMeta .metaGame {
+  color: var(--dim);
+}
+.cardMeta .tier {
+  margin-left: auto;
+  flex: none;
+  gap: 3px;
+}
+@container (max-width:260px) {
+  .cardDetails {
+    padding: 8px;
+  }
+  .cardDetails .cardTitle,
+  .wallInfo .cardTitle {
+    font-size: 12px;
+  }
+  .cardMeta,
+  .cardMeta .tier {
+    font-size: 10.5px;
+    gap: 4px;
+  }
+  .cardMeta .tier svg {
+    width: 11px;
+  }
+  .wallInfo {
+    padding: 8px;
+    gap: 4px;
+  }
+  .badges {
+    top: 6px;
+    left: 6px;
+  }
+  .badges > span:nth-child(n + 2) {
+    display: none;
+  }
+  .quickActions {
+    top: 6px;
+    right: 6px;
+  }
+  .card .quickActions > .iconBtn,
+  .card .previewMark {
+    width: 25px;
+    height: 25px;
+  }
+  .gameBadge,
+  .shotIdx,
+  .wallInfo .duration {
+    font-size: 10px;
+  }
+  .shotIdx {
+    display: none;
+  }
+  .shotTile .wallInfo {
+    padding-bottom: 24px;
+  }
+  .shotTile .wallInfo .cardTitle {
+    -webkit-line-clamp: 1;
+  }
+  .shotTile .palette > span {
+    font-size: 7.5px;
+  }
+  .shotTile:is(:hover, :has(:focus-visible), .reveal) .palette {
+    height: 18px;
+  }
+}
+@container (max-width:205px) {
+  .cardMeta .tier {
+    font-size: 10px;
+    gap: 0;
+    color: var(--dim);
+  }
+  .cardMeta .tier svg {
+    display: none;
+  }
+  .wallInfo .cardTitle {
+    -webkit-line-clamp: 1;
+  }
+  .wallCaption {
+    gap: 3px;
+  }
+  .card .previewMark,
+  .card:has(.preview.visible) .previewMark {
+    display: none;
+  }
+  .gameBadge {
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+  }
+  .shotTile .palette > span {
+    font-size: 7px;
+  }
+}

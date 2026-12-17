@@ -1,0 +1,8 @@
+beautifulsoup4==4.15.0
+fastapi==0.168.1
+filelock>=3.16,<4
+pillow>=11,<14
+pyyaml==6.0.5
+requests>=2.32,<3
+uvicorn>=0.35,<1
+yt-dlp[default]>=2026.08.19

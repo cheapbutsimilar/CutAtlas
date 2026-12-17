@@ -1,0 +1,674 @@
+# CutAtlas · CN = 중국어권 공식 YouTube (간체·번체), Promilia EN = SEA 공식 영문.
+# ID로 채널 소유자를 확인합니다. playlist_id가 없는 멀티게임 채널은 제목도 검사합니다.
+games:
+  genshin:
+    name: 원신
+    english: Genshin Impact
+    aliases:
+    - 原神
+    - genshin
+    official:
+      KR:
+        channel_id: UCcum1rCJ5GJeQ_xv0xrohqg
+        handle: '@Genshinimpact_KR'
+        name: 원신
+      EN:
+        channel_id: UCiS882YPwZt1NfaM0gR0D9Q
+        handle: '@GenshinImpact'
+        name: Genshin Impact
+      JP:
+        channel_id: UCAVR6Q0YgYa8xwz8rdg9Mrg
+        handle: '@Genshin_JP'
+        name: 原神-Genshin-公式
+      CN:
+        channel_id: UCapD-I9_3ujAA1mvk_uLmGA
+        handle: '@Genshinimpact_ZH'
+        name: 原神
+    playlists:
+      kr-trailers:
+        owner: KR
+        playlist_id: PLQBypYmxS6LTwM0s0cHc_QoTYEPaQCBLA
+        name: 캐릭터 트레일러
+      kr-teasers:
+        owner: KR
+        playlist_id: PLQBypYmxS6LReK6-H2wUKs0geDHMGMpSp
+        name: 캐릭터 PV
+      kr-versions:
+        owner: KR
+        playlist_id: PLQBypYmxS6LRjsdR7hQ-9pWvECsPTcH-h
+        name: 버전 PV
+      demo:
+        owner: EN
+        playlist_id: PLqWr7dyJNgLLcg4CLu_gDuqjRy2VH0zIn
+        name: Character Demo | Genshin Impact
+      story:
+        owner: EN
+        playlist_id: PLqWr7dyJNgLICZACs2Fge9bkhlvdE_Y70
+        name: Story Teaser | Genshin Impact
+    curated_cutscene_rip:
+      noxxis:
+        channel_id: UCiX5g1dxXMsfgRMG9PASUOw
+        handle: '@noxxisgaming'
+        name: Noxxis Gaming
+        locale: EN
+        playlist_id: PLPAI2a9Hy793uOawbCbCLc7OPFfkY-9GI
+        playlist_name: GENSHIN IMPACT 4K UHD STORIES & CUTSCENES
+      elehayym:
+        channel_id: UC-_20IWWjqgP5JqH0uIUpAw
+        handle: '@Elehayym_Myyah'
+        name: Elehayym
+        locale: EN
+        playlist_id: PL2pFc8lelQ55wxM5snvX3pfD0Ou4qxAtn
+        playlist_name: Genshin Impact
+      meloo:
+        channel_id: UC7mUoVEsTSf2dVlvs8tB75A
+        handle: '@meloo'
+        name: MELOO
+        locale: EN
+        require_game: true
+      boss-scenes:
+        channel_id: UCiX5g1dxXMsfgRMG9PASUOw
+        handle: '@noxxisgaming'
+        name: Noxxis Gaming
+        locale: EN
+        query: Boss Cutscene
+        require_game: true
+      weekly-boss:
+        channel_id: UCCpE6tumV6M9NJHdZ7eLqIQ
+        handle: '@dejoubu'
+        name: dejoubu
+        locale: EN
+        query: Weekly Bosses Cutscenes
+        require_game: true
+      bursts:
+        channel_id: UC7mUoVEsTSf2dVlvs8tB75A
+        handle: '@meloo'
+        name: MELOO
+        locale: EN
+        query: Genshin Impact Ultimate
+        require_game: true
+    avatar: https://yt3.googleusercontent.com/T5k5mRy3qivY4r9eVgpMTNsx0Iz2ccp-EQhR5M6Ehf4Wz453-gfjbL2kUqDw_NWG_IT9Cfux=s96-c-k-c0x00ffffff-no-rj
+    wiki:
+    - url: https://genshin-impact.fandom.com/api.php
+      page: Character/List
+      table: 0
+      kind: roster
+      column: Name
+    - url: https://genshin-impact.fandom.com/api.php
+      page: Promotional_Video
+      table: 0
+      kind: videos
+  hsr:
+    name: '붕괴: 스타레일'
+    english: 'Honkai: Star Rail'
+    aliases:
+    - 星穹铁道
+    - 星穹鐵道
+    - 崩壊：スターレイル
+    - 崩壊スターレイル
+    - hsr
+    - star rail
+    - 스타레일
+    - 붕스
+    official:
+      KR:
+        channel_id: UCH33CJMcI0XZUpIhWRHiUuw
+        handle: '@Honkaistarrail_kr'
+        name: '붕괴: 스타레일'
+      EN:
+        channel_id: UC2PeMPA8PAOp-bynLoCeMLA
+        handle: '@HonkaiStarRail'
+        name: 'Honkai: Star Rail'
+      JP:
+        channel_id: UCrzCIt5o0X88G9bCdrdbv6g
+        handle: '@Houkaistarrail_jp'
+        name: 崩壊：スターレイル
+      CN:
+        channel_id: UCzuIcjh24KYVZBhYhcFYCrQ
+        handle: '@HonkaiStarRail_ZH'
+        name: '崩壞: 星穹鐵道'
+    playlists:
+      kr-animation:
+        owner: KR
+        playlist_id: PLQF91_Dndkjg9UJTUG7jfcHPbKcmYmAtY
+        name: 단편 애니메이션
+      kr-trailers:
+        owner: KR
+        playlist_id: PLQF91_Dndkjju97IxGGAazBSmx5Dn2UWA
+        name: 캐릭터 PV (캐릭터 트레일러)
+      cutscene:
+        owner: EN
+        playlist_id: PLi18Roijwy3MZaGUSuKdrym4OW2fXaSqj
+        name: Cutscene
+      animation:
+        owner: EN
+        playlist_id: PLi18Roijwy3MJPBhkLO1NWbnYWxczOjYy
+        name: Animated Shorts
+      trailers:
+        owner: EN
+        playlist_id: PLi18Roijwy3NkAS9DbMKgmmd9E9MubrN4
+        name: Character Trailer
+    curated_cutscene_rip:
+      noxxis:
+        channel_id: UCiX5g1dxXMsfgRMG9PASUOw
+        handle: '@noxxisgaming'
+        name: Noxxis Gaming
+        locale: EN
+        playlist_id: PLPAI2a9Hy790xhTjNO7i4ZDDbUP9F_Tup
+        playlist_name: 'HONKAI: STAR RAIL BOSS FIGHTS'
+      ryu:
+        channel_id: UCodlySVgANnX0ViyyOnAIbQ
+        handle: '@ryugame_ch'
+        name: りゅう / Ryugamech
+        locale: JP
+        playlist_id: PLa5lzdf4PhPehjJTf0T7vvNXHfZZOrR0j
+        playlist_name: 全ムービーまとめ
+        require_game: true
+      elehayym:
+        channel_id: UC-_20IWWjqgP5JqH0uIUpAw
+        handle: '@Elehayym_Myyah'
+        name: Elehayym
+        locale: EN
+        playlist_id: PL2pFc8lelQ55pO6pj1otv3ZddWsEk3HZN
+        playlist_name: 'Honkai: Star Rail'
+      meloo:
+        channel_id: UC7mUoVEsTSf2dVlvs8tB75A
+        handle: '@meloo'
+        name: MELOO
+        locale: EN
+        require_game: true
+      boss-scenes:
+        channel_id: UCiX5g1dxXMsfgRMG9PASUOw
+        handle: '@noxxisgaming'
+        name: Noxxis Gaming
+        locale: EN
+        query: Boss Cutscene
+        require_game: true
+    avatar: https://yt3.googleusercontent.com/0q5GTUGF9wLSqPlCIOdySDzPW0o95Uz1bRARvO63n-5RCUF4PM6LIOohEyMyTBNXsABAG1oE=s96-c-k-c0x00ffffff-no-rj
+    wiki:
+    - url: https://honkai-star-rail.fandom.com/api.php
+      page: Character/List
+      table: 0
+      kind: roster
+      column: Character
+    - url: https://honkai-star-rail.fandom.com/api.php
+      page: Character_Trailer
+      table: 0
+      kind: videos
+  wuwa:
+    name: '명조: 워더링 웨이브'
+    english: Wuthering Waves
+    aliases:
+    - 鳴潮
+    - 鸣潮
+    - 명조
+    - wuwa
+    official:
+      KR:
+        channel_id: UCKuq0c-RXYaulECSuu5hFug
+        handle: '@WW_KR_Official'
+        name: 명조:워더링 웨이브
+      EN:
+        channel_id: UC0Bi5KMcECRVYis5Gb_ZYZQ
+        handle: '@WutheringWaves'
+        name: Wuthering Waves
+      JP:
+        channel_id: UCGc93NguHRwzv1Rw9MyIcxQ
+        handle: '@wutheringwaves3352'
+        name: 鳴潮 (Wuthering Waves)公式
+      CN:
+        channel_id: UCVZqteUtWfSnwQ0ShjHixVw
+        handle: '@WutheringWaves.ZH.official'
+        name: 鳴潮
+    playlists:
+      kr-trailers:
+        owner: KR
+        playlist_id: PLAGF9ih-Y53cN-fYA-utvml3AvPtTdJFi
+        name: 캐릭터 트레일러
+      kr-animation:
+        owner: KR
+        playlist_id: PLAGF9ih-Y53dbuSau9AN7LnSRyW075TW6
+        name: 애니메이션
+      combat:
+        owner: EN
+        playlist_id: PLkJ-t-Cn6PgrUDbYKmw0zLIPPqKgV2Bs4
+        name: Resonator Combat Showcase
+      showcase:
+        owner: EN
+        playlist_id: PLkJ-t-Cn6PgqQgpevPiarIlXlV7uZ19TM
+        name: Resonator Showcase
+    curated_cutscene_rip:
+      elehayym:
+        channel_id: UC-_20IWWjqgP5JqH0uIUpAw
+        handle: '@Elehayym_Myyah'
+        name: Elehayym
+        locale: EN
+        playlist_id: PL2pFc8lelQ54CTP6ZKOvRy7d-v9L3k7-m
+        playlist_name: Wuthering Waves
+      ryu:
+        channel_id: UCodlySVgANnX0ViyyOnAIbQ
+        handle: '@ryugame_ch'
+        name: りゅう / Ryugamech
+        locale: JP
+        playlist_id: PLa5lzdf4PhPcslBKmk6zMvp7_1wC56Jvo
+        playlist_name: 【鳴潮】ムービーまとめ Wuwa JP Cutscens
+      fantic:
+        channel_id: UCgVeDU3iW9sD1IoAT7GCe1w
+        handle: '@FanticSama'
+        name: FanticSama
+        locale: EN
+        require_game: true
+      meloo:
+        channel_id: UC7mUoVEsTSf2dVlvs8tB75A
+        handle: '@meloo'
+        name: MELOO
+        locale: EN
+        require_game: true
+      skills:
+        channel_id: UCQVGsT4eIagPl-nwjfFvBwQ
+        handle: '@naruvt'
+        name: NaruVT
+        locale: EN
+        query: All Skill SFX
+        require_game: true
+      forte:
+        channel_id: UCIlMLtgDyqax6MHXvfF4mNg
+        handle: '@trungoniichan6017'
+        name: Trung Oniichan
+        locale: EN
+        query: Forte Circuit Animation
+        require_game: true
+    avatar: https://yt3.googleusercontent.com/-mrIBNf8wWZwCIPXSETozXbYawjZr5Md_GkD4Cvn3YL7Y8anJsLNI-asKgIMmKUXPLVYOfJzgzw=s96-c-k-c0x00ffffff-no-rj
+    wiki:
+    - url: https://wutheringwaves.fandom.com/api.php
+      page: Resonator/List
+      table: 0
+      kind: roster
+      column: Resonator
+  zzz:
+    name: 젠레스 존 제로
+    english: Zenless Zone Zero
+    aliases:
+    - 绝区零
+    - 絕區零
+    - ゼンレスゾーンゼロ
+    - ゼンゼロ
+    - zenless
+    - zzz
+    - 젠레스
+    - 젠존제
+    official:
+      KR:
+        channel_id: UCmry1hfaRHI_iTfxUMhC8mA
+        handle: '@ZZZ_KO'
+        name: 젠레스 존 제로
+      EN:
+        channel_id: UC2SpC8rL9LaeQriE4YNdyzA
+        handle: '@ZZZ_Official'
+        name: Zenless Zone Zero
+      JP:
+        channel_id: UCt09C9DPSuOGpHoitbcyCIQ
+        handle: '@ZZZ_JP'
+        name: ゼンレスゾーンゼロ-ZZZ-公式
+      CN:
+        channel_id: UCrKGzTQagpv70TP7f25itzw
+        handle: '@ZZZ_CHT'
+        name: 絕區零
+    playlists:
+      kr-animation:
+        owner: KR
+        playlist_id: PL-5XtFPqX4P1wVj7fBGNgwhBdoIUF6X45
+        name: 캐릭터 애니메이션 단편
+      kr-play:
+        owner: KR
+        playlist_id: PL-5XtFPqX4P083WGtdwlPVzwxkqqR_zw4
+        name: 캐릭터 플레이
+      cutscene:
+        owner: EN
+        playlist_id: PL_DB7Cdpj4lJXDq71j31Vu4rnm_kA8dgt
+        name: Cutscene
+      animation:
+        owner: EN
+        playlist_id: PL_DB7Cdpj4lJdQcloe-kPLnVk3md7KIRS
+        name: Character Short Animation
+      combat:
+        owner: EN
+        playlist_id: PL_DB7Cdpj4lIrmogkFGji_JyrxoPnvOch
+        name: Agent Combat Intel
+    curated_cutscene_rip:
+      elehayym:
+        channel_id: UC-_20IWWjqgP5JqH0uIUpAw
+        handle: '@Elehayym_Myyah'
+        name: Elehayym
+        locale: EN
+        playlist_id: PL2pFc8lelQ57ZkznmYS20f4k_FyLJfce2
+        playlist_name: Zenless Zone Zero
+      ryu:
+        channel_id: UCodlySVgANnX0ViyyOnAIbQ
+        handle: '@ryugame_ch'
+        name: りゅう / Ryugamech
+        locale: JP
+        playlist_id: PLa5lzdf4PhPc7g6xwQxsavcbwlh8uB4go
+        playlist_name: 【ゼンゼロ】ムービーまとめ
+      meloo:
+        channel_id: UC7mUoVEsTSf2dVlvs8tB75A
+        handle: '@meloo'
+        name: MELOO
+        locale: EN
+        require_game: true
+      boss-scenes:
+        channel_id: UCiX5g1dxXMsfgRMG9PASUOw
+        handle: '@noxxisgaming'
+        name: Noxxis Gaming
+        locale: EN
+        query: Boss Cutscene
+        require_game: true
+      moveset:
+        channel_id: UCt4k40M8zAy2w-XZXxSs9cQ
+        handle: '@Draveance'
+        name: Draveance
+        locale: EN
+        query: Moveset Exhibition
+        require_game: true
+    avatar: https://yt3.googleusercontent.com/rfTTogeZQk2qVCYZijplFFJWAYqbZTL7FwYZzGSNni8zw2cIkfGm5dhA4J2nPz0v6os7qp88bg=s96-c-k-c0x00ffffff-no-rj
+    wiki:
+    - url: https://zenless-zone-zero.fandom.com/api.php
+      page: Agent/List
+      table: 0
+      kind: roster
+      column: Name
+  endfield:
+    wiki:
+    - url: https://endfield.wiki.gg/wiki/Operator/List
+      kind: roster
+      selector: '.operator-cargo-item .character-tooltip[data-name]'
+      attribute: data-name
+    name: '명일방주: 엔드필드'
+    english: 'Arknights: Endfield'
+    aliases:
+    - 終末地
+    - 终末地
+    - エンドフィールド
+    - 엔드필드
+    - endfield
+    official:
+      KR:
+        channel_id: UCIf9gYpmmIJV7flBhUhuqYQ
+        handle: '@arknightsendfieldKR'
+        name: '명일방주: 엔드필드'
+      EN:
+        channel_id: UCowPaVRBzg8CE6K4CB6LJfw
+        handle: '@arknightsendfieldEN'
+        name: 'Arknights: Endfield'
+      JP:
+        channel_id: UCGVCAOZvDH7_fmuRVxkusFQ
+        handle: '@arknightsendfieldJP'
+        name: アークナイツ：エンドフィールド
+      CN:
+        channel_id: UCHgbMCAmdjqCQy38-_KlODg
+        handle: '@arknightsendfieldCHT'
+        name: 明日方舟：終末地
+    playlists:
+      combat:
+        owner: EN
+        playlist_id: PL3ZV9DVJDWH6Laa807Tu70joyD-QHLvuh
+        name: Operator Combat Demo
+      story:
+        owner: EN
+        playlist_id: PL3ZV9DVJDWH547VMjLUvSb3nfN1ysMx4L
+        name: Operator Story
+    curated_cutscene_rip:
+      headstart:
+        channel_id: UCIy5mmRfbc7CUVi3njF6ojQ
+        handle: '@HeadstartGG'
+        name: Headstart Gaming
+        locale: EN
+        playlist_id: PLdoCRp87lgd-MzJ-10uN6LskgM3jo26lF
+        playlist_name: Arknights Endfield
+      ultimates:
+        channel_id: UC7mUoVEsTSf2dVlvs8tB75A
+        handle: '@meloo'
+        name: MELOO
+        locale: EN
+        query: Arknights Endfield Ultimate
+        require_game: true
+      corner:
+        channel_id: UC7vW_76l1x6C0UZBrfkZlMw
+        handle: '@GamerCorner'
+        name: Gamer Corner
+        locale: EN
+        playlist_id: PLFfg2cydEsmxtIfHnzIV7lhb4ybrArPMC
+        playlist_name: Arknights Endfield
+      meloo:
+        channel_id: UC7mUoVEsTSf2dVlvs8tB75A
+        handle: '@meloo'
+        name: MELOO
+        locale: EN
+        require_game: true
+    avatar: https://yt3.googleusercontent.com/cusmOaijuzGzjJ47dDreI6zxXHuE00gSMKXe0XrG0chuW1rUwZqKyX15A1hGHCCGFYcBViLp=s96-c-k-c0x00ffffff-no-rj
+  nte:
+    name: 이환
+    english: Neverness to Everness
+    aliases:
+    - 異環
+    - 异环
+    - nte
+    - ネバーネス
+    official:
+      KR:
+        channel_id: UC0042GfGERAl0AzXR0j8TPA
+        handle: '@NTE_KO'
+        name: 이환
+      EN:
+        channel_id: UCIc-uir_VVR8D2RlUyP29Aw
+        handle: '@NTE_Official'
+        name: NTE Global
+      JP:
+        channel_id: UClKUii0-uZwx6QOFIEJ1foA
+        handle: '@NevernesstoEvernessJP'
+        name: NTE 公式
+      CN:
+        channel_id: UCP363wgDiNGwXynMKNWAF8Q
+        handle: '@NTE_ZH'
+        name: 異環
+    playlists:
+      combat:
+        owner: EN
+        playlist_id: PLtKhVbPCjiG1z85s1WI-w7NLHdrvj_mR2
+        name: Combat Showcase
+      animation:
+        owner: EN
+        playlist_id: PLtKhVbPCjiG2FWd54fKjUV8QI73vTpwO6
+        name: Animated Short
+      cutscene:
+        owner: EN
+        playlist_id: PLtKhVbPCjiG1jgM7zse8ehc-1f2UPr7yi
+        name: Cutscene
+      trailers:
+        owner: EN
+        playlist_id: PLtKhVbPCjiG0Tksap4Z0BOqgHvtdgvJQB
+        name: Character PV
+    curated_cutscene_rip:
+      noxxis:
+        channel_id: UCiX5g1dxXMsfgRMG9PASUOw
+        handle: '@noxxisgaming'
+        name: Noxxis Gaming
+        locale: EN
+        playlist_id: PLPAI2a9Hy792wozGEedvhNF2OHB9aALv4
+        playlist_name: NEVERNESS TO EVERNESS CUTSCENES
+      corner:
+        channel_id: UC7vW_76l1x6C0UZBrfkZlMw
+        handle: '@GamerCorner'
+        name: Gamer Corner
+        locale: EN
+        playlist_id: PLFfg2cydEsmx0IYEB6yqVbI7ukloD15ME
+        playlist_name: Neverness To Everness - NTE
+      meloo:
+        channel_id: UC7mUoVEsTSf2dVlvs8tB75A
+        handle: '@meloo'
+        name: MELOO
+        locale: EN
+        require_game: true
+    avatar: https://yt3.googleusercontent.com/ktcuQ4zOZaOb6G99uK3wAoNosKYef_rENepj3pKx_Fgigaiopi36Hkxr-wONPzlf_yn--vIKreU=s96-c-k-c0x00ffffff-no-rj
+  promilia:
+    name: 아주르 프로밀리아
+    english: Azur Promilia
+    aliases:
+    - 藍色星原
+    - 蓝色星原
+    - アズールプロミリア
+    - promilia
+    official:
+      KR:
+        channel_id: UC-oeDuoqDPpQ_OmgVP2Rh2Q
+        handle: '@AzurPromiliaKR'
+        name: 아주르 프로밀리아
+      EN:
+        channel_id: UCJFJUXXH954KMG1ng1dxaKw
+        handle: '@AzurPromilia_SEA_EN'
+        name: Azur Promilia SEA
+      JP:
+        channel_id: UC8Y1ecushe-u55Ggte9NS-w
+        handle: '@AzurPromilia_JP'
+        name: アズールプロミリア-Azur Promilia-
+      CN:
+        channel_id: UClvx9tI9765ChDFcpB4eIYA
+        handle: '@AzurPromiliaTC'
+        name: 藍色星原旅謠
+    curated_cutscene_rip:
+      corner:
+        channel_id: UC7vW_76l1x6C0UZBrfkZlMw
+        handle: '@GamerCorner'
+        name: Gamer Corner
+        locale: EN
+        playlist_id: PLFfg2cydEsmzT2Yj8DGXQZ57tBxYYxY-U
+        playlist_name: Azur Promilia
+      shiro:
+        channel_id: UCuOmDMduIZQ6h0HDPrAlw7g
+        handle: '@Shiro.Channel'
+        name: Shiro Ch.
+        locale: EN
+        playlist_id: PL0PCFrwL0YBzYI6df-oN1wi-FL9xee0jm
+        playlist_name: Azur Promilia
+      meloo:
+        channel_id: UC7mUoVEsTSf2dVlvs8tB75A
+        handle: '@meloo'
+        name: MELOO
+        locale: EN
+        require_game: true
+    avatar: https://yt3.googleusercontent.com/4ECqQSFLWeAOl22FQh89sXWhL3hw7ox6MjvW47hMYw9XXZ7f6SwdL9Lr4a6rbO-HnfHEYjg=s96-c-k-c0x00ffffff-no-rj
+  pgr:
+    name: '퍼니싱: 그레이 레이븐'
+    english: 'Punishing: Gray Raven'
+    aliases:
+    - 戰雙帕彌什
+    - 战双帕弥什
+    - パニシング
+    - 퍼니싱
+    - '퍼니싱: 그레이븐'
+    - 그레이븐
+    - pgr
+    - gray raven
+    official:
+      KR:
+        channel_id: UCD3ClCZBZ8VLg_PfYMGOJjA
+        handle: '@PGR-KR'
+        name: 퍼니싱:그레이 레이븐
+      EN:
+        channel_id: UCa_AlVdHrJLOZzSKcoBhKOQ
+        handle: '@PunishingGrayRaven'
+        name: Punishing Gray Raven
+      JP:
+        channel_id: UC_KUFMLEn-N4_Sr9wco4tcQ
+        handle: '@PGR-JP'
+        name: パニシング:グレイレイヴン
+      CN:
+        channel_id: UCx5tenQLyWuH8kdaBJHNDIw
+        handle: '@戰雙帕彌什'
+        name: 戰雙帕彌什
+    playlists:
+      construct:
+        owner: EN
+        playlist_id: PL8PXX9CbWv9Y6ZnXh5g4xKZwxHyBjucpM
+        name: Construct PV
+      pv:
+        owner: EN
+        playlist_id: PL8PXX9CbWv9aVsiz9xJ5_uH96uV97xYYV
+        name: PGR Official PV
+    curated_cutscene_rip:
+      moteyaba:
+        channel_id: UCxMo-m0ouFvNFz86lI6Psmg
+        handle: '@Moteyaba'
+        name: Moteyaba
+        locale: EN
+        require_game: true
+      dumbluck:
+        channel_id: UC7vXl60aQt9qZJnGe-6kdJA
+        handle: '@dumbluckGR'
+        name: DUMB LUCK
+        locale: EN
+        require_game: true
+      shiro:
+        channel_id: UCuOmDMduIZQ6h0HDPrAlw7g
+        handle: '@Shiro.Channel'
+        name: Shiro Ch.
+        locale: EN
+        playlist_id: PL0PCFrwL0YBzUic3FuDa4QF35ymtrWouE
+        playlist_name: 'Punishing: Gray Raven [PGR]'
+    avatar: https://yt3.googleusercontent.com/ue0j73c7U0UAN_gfxl216ZgQacKxfNzWwiPp3t0x0hz9DSU61IfriO7OVvHHaHRTNXad0bwSqhc=s96-c-k-c0x00ffffff-no-rj
+  silver:
+    name: 실버 팰리스
+    english: Silver Palace
+    aliases:
+    - 白銀之城
+    - 白银之城
+    - 白銀の城
+    official:
+      KR:
+        channel_id: UC2_90rY9bL2-aAK1Ttox6Pw
+        handle: '@SilverPalace_KO'
+        name: 실버 팰리스
+      EN:
+        channel_id: UC53zdVfeiX0CSqm-pwol-3A
+        handle: '@SilverPalace-Official'
+        name: Silver Palace
+      JP:
+        channel_id: UCPExL9t6aDyF7rT4NEtiPZw
+        handle: '@SilverPalace_JA'
+        name: 白銀の城-公式
+      CN:
+        channel_id: UChR2SBWD_jIPe0TL6D6Luxg
+        handle: '@SilverPalace_CHT'
+        name: 白銀之城
+    playlists:
+      pv:
+        owner: EN
+        playlist_id: PLGfe8xaJfhyjTxen-kRkpLL3HuVigPRUy
+        name: PV
+    curated_cutscene_rip:
+      rubhen:
+        channel_id: UCu22OwNLoiCTfqR4HC76cvA
+        handle: '@Rubhen925'
+        name: Rubhen925
+        locale: EN
+        require_game: true
+      moteyaba:
+        channel_id: UCxMo-m0ouFvNFz86lI6Psmg
+        handle: '@Moteyaba'
+        name: Moteyaba
+        locale: EN
+        require_game: true
+      meloo:
+        channel_id: UC7mUoVEsTSf2dVlvs8tB75A
+        handle: '@meloo'
+        name: MELOO
+        locale: EN
+        require_game: true
+      corner:
+        channel_id: UC7vW_76l1x6C0UZBrfkZlMw
+        handle: '@GamerCorner'
+        name: Gamer Corner
+        locale: EN
+        playlist_id: PLcvLo5zNfi8c
+        playlist_name: Silver Palace
+    avatar: https://yt3.googleusercontent.com/Vtpwq0HxBSAQl_gYGwrB8L03GAOpShVVduPCA2owc9dEduNJBjziaL8D0i6aHVcnC7udWoHk=s96-c-k-c0x00ffffff-no-rj

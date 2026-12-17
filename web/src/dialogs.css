@@ -1,0 +1,350 @@
+dialog {
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  padding: 0;
+  box-shadow: 0 18px 120px #000b;
+  width: min(590px, 94vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  overscroll-behavior: contain;
+}
+dialog[open] {
+  animation: appear 0.16s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.1;
+    transform: translateY(6px);
+  }
+}
+dialog::backdrop {
+  background: #050507d9;
+}
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  max-height: 93dvh;
+}
+.sectionTitle,
+.playerHeader,
+.modalActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  gap: 15px;
+}
+.sectionTitle {
+  padding: 17px 18px 14px;
+}
+.sectionTitle .iconBtn {
+  align-self: flex-start;
+  margin-right: -4px;
+}
+.sectionTitle > div {
+  min-width: 0;
+}
+.sectionTitle h2 {
+  font-size: 17px;
+  letter-spacing: -0.035em;
+  font-weight: 670;
+  line-height: 1.45;
+}
+.sectionTitle p {
+  color: var(--dim);
+  font-size: 13px;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.editModal .sectionTitle p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.formBody {
+  padding: 4px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: auto;
+}
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 14px;
+}
+.fieldRow label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  color: #c7c9d1;
+  min-width: 0;
+}
+.fieldRow input,
+.fieldRow select {
+  color: var(--fg);
+  height: 34px;
+  width: 100%;
+}
+.tagHeading {
+  font-weight: 560;
+  font-size: 13.5px;
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tagHeading select {
+  padding: 4px;
+  font-size: 12px;
+}
+.formBody .tagHeading {
+  margin-bottom: -8px;
+}
+.editTags .tagChoice {
+  font-size: 12.5px;
+  color: #bec0c8;
+  background: var(--layer);
+  border: 1px solid var(--edge);
+  padding: 6px 9px;
+  border-radius: 3px;
+}
+.editTags button:hover {
+  background: var(--soft);
+  color: var(--fg);
+}
+.editTags .chosen {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: var(--dim);
+}
+.modalActions {
+  padding: 16px 18px;
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  gap: 10px;
+}
+.indexModal {
+  width: min(655px, 95vw);
+}
+.sourceControls {
+  display: flex;
+  gap: 9px;
+  margin: 1px 18px 0;
+}
+.sourceControls select {
+  font-size: 13px;
+  color: var(--fg);
+}
+.sourceControls .popSearch {
+  border: 1px solid var(--edge);
+  min-width: 0;
+  flex: 1;
+  background: var(--bg);
+  margin: 0;
+  border-radius: 3px;
+}
+.sourceAll {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 18px 11px;
+}
+.sourceAll .textBtn,
+.sourceLimit {
+  font-size: 12.5px;
+}
+.sourceList,
+.jobList {
+  min-height: 0;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+.sourceList {
+  height: min(48dvh, 498px);
+  padding: 0 20px;
+}
+.sourceRow {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0;
+}
+.sourceRow .option {
+  height: auto;
+  min-width: 0;
+  flex: 1;
+  gap: 14px;
+  white-space: normal;
+  padding: 9px 6px;
+}
+.sourceText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.sourceText b {
+  font-weight: 550;
+}
+.sourceText small {
+  color: var(--quiet);
+  line-height: 1.4;
+}
+.sourceRow .tier {
+  font-size: 12px;
+}
+.sourceLimit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  color: var(--dim);
+}
+.sourceLimit select {
+  font-size: 13px;
+  padding: 7px;
+  color: #eee;
+}
+.queueDrawer {
+  width: min(430px, 96vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  border-width: 0 0 0 1px;
+  margin: 0 0 0 auto;
+}
+.queueDrawer .modalBody {
+  max-height: 100dvh;
+  height: 100%;
+}
+.queueSummary {
+  margin: 0 22px 20px;
+  padding: 16px;
+  background: var(--layer);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 3px;
+  gap: 10px;
+}
+.queueSummary b {
+  font-size: 14px;
+  font-weight: 650;
+}
+.queueLimit {
+  margin: -3px 22px 18px;
+  font-size: 13px;
+  color: var(--dim);
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.queueLimit b {
+  display: block;
+  color: #ecd6ac;
+  margin-bottom: 3px;
+}
+.queueSummary p {
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 7px;
+}
+.queueSummary .secondary {
+  padding: 0 10px;
+  min-height: 33px;
+  font-size: 12px;
+}
+.jobList {
+  flex: 1;
+  padding: 0 23px 16px;
+}
+.jobPages {
+  display: flex;
+  padding: 0 22px 12px;
+  align-items: center;
+  gap: 6px;
+  color: var(--dim);
+  font-size: 12px;
+}
+.jobPages select {
+  margin-right: auto;
+  padding: 6px 8px;
+  font-size: 12.5px;
+}
+.job {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.jobLine,
+.jobDetails {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.jobLine {
+  color: #bbbfc8;
+  font-weight: 520;
+}
+.jobLine b {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 540;
+}
+.running .jobLine,
+.running .jobLine b,
+.done .jobLine b {
+  color: var(--accent);
+}
+.failed .jobLine b {
+  color: #ff968a;
+}
+.jobTitle {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 550;
+  text-align: left;
+  overflow-wrap: anywhere;
+  margin: 10px 0 7px;
+}
+button.jobTitle:hover {
+  color: var(--accent);
+}
+.jobDetails {
+  min-height: 22px;
+  justify-content: space-between;
+}
+.jobDetails .textBtn {
+  font-size: 12px;
+}
+.jobDetails > span,
+.jobLine span {
+  color: var(--quiet);
+  font-size: 12px;
+}
+.job .error {
+  margin-top: 8px;
+}
+progress {
+  height: 3px;
+  width: 100%;
+  border: none;
+  background: var(--edge);
+  display: block;
+  accent-color: var(--accent);
+  border-radius: 3px;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: var(--edge);
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.job progress {
+  margin: 7px 0;
+}

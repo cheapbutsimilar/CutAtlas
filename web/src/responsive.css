@@ -1,0 +1,702 @@
+@media (min-width: 1780px) {
+  :root {
+    --rail: 230px;
+  }
+  .games .navRow {
+    height: 30px;
+    font-size: 13px;
+  }
+  .sidebar .option {
+    height: 28px;
+    font-size: 13px;
+  }
+  .cards.size3 {
+    --tile: 290px;
+  }
+  .cardDetails .cardTitle {
+    font-size: 14px;
+  }
+}
+@media (max-height: 949px) and (min-width: 961px) {
+  .games .navRow {
+    height: 25px;
+  }
+  .sidebar .option {
+    height: 24px;
+  }
+  .navigation {
+    padding-block: 6px;
+  }
+  .navigation .navRow {
+    height: 27px;
+  }
+  .facetHeading {
+    min-height: 33px;
+  }
+  .railTools {
+    padding-top: 5px;
+  }
+  .storage {
+    height: 34px;
+  }
+}
+@media (max-height: 820px) and (min-width: 961px) {
+  .trimTip {
+    display: none;
+  }
+}
+@media (max-height: 743px) and (min-width: 961px) {
+  .facetHeading {
+    min-height: 30px;
+  }
+}
+@media (max-width: 1250px) {
+  :root {
+    --rail: 207px;
+  }
+  .topbar {
+    gap: 12px;
+  }
+  .topbar,
+  .titleRow {
+    padding-inline: 14px;
+  }
+  .search {
+    flex-basis: 355px;
+  }
+  .cards.size3 {
+    --tile: 248px;
+  }
+  .playerLayout {
+    grid-template-columns: minmax(0, 1fr) 264px;
+  }
+  .inspectBody {
+    padding: 13px;
+  }
+  .clipRow {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 1090px) {
+  .topbar .spacer,
+  .search kbd {
+    display: none;
+  }
+  .search {
+    flex: 1;
+  }
+  .viewToggle button {
+    padding: 0 10px;
+  }
+  .density input {
+    width: 55px;
+  }
+  .topbar .divider {
+    display: none;
+  }
+  .titleRow {
+    gap: 15px;
+  }
+}
+@media (max-width: 960px) {
+  .app,
+  .app.compact {
+    display: block;
+  }
+  .workspace {
+    height: 100%;
+  }
+  .sidebar,
+  .app.compact .sidebar {
+    display: flex;
+    position: fixed;
+    z-index: 32;
+    inset: 0 auto 0 0;
+    width: min(293px, 87vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.17s ease;
+  }
+  .app.mobileOpen .sidebar {
+    transform: none;
+    visibility: visible;
+  }
+  .mobileBtn,
+  .mobileApply {
+    display: inline-flex;
+  }
+  .mobileApply {
+    margin: 8px 12px 10px;
+    min-height: 38px;
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 31;
+  }
+  .collapseBtn,
+  .expandBtn,
+  .storage,
+  .inspectorToggle {
+    display: none;
+  }
+  .games .navRow,
+  .sidebar .option,
+  .navRow {
+    height: 35px;
+    font-size: 13px;
+  }
+  .games .avatar {
+    width: 21px;
+    height: 21px;
+  }
+  .facetHeading {
+    min-height: 41px;
+    font-size: 13.5px;
+  }
+  .brandRow {
+    padding-left: 17px;
+  }
+  .topbar {
+    gap: 12px;
+    padding-inline: 11px 15px;
+  }
+  .topbar .mobileBtn {
+    width: 29px;
+  }
+  .topbar .mobileBtn svg {
+    width: 20px;
+  }
+  .playerLayout {
+    display: block;
+  }
+  .playerLayout .inspector {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .viewer,
+  .inspectBody {
+    overflow: visible;
+  }
+  .movie,
+  .remotePoster {
+    aspect-ratio: 16/9;
+    flex: none;
+    max-height: 58dvh;
+    width: 100%;
+  }
+  .movie video:fullscreen {
+    max-height: none;
+  }
+  .playerHeader {
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .playerModal {
+    width: 96vw;
+    height: min(95dvh, 1220px);
+  }
+  .inspector .inspectBody {
+    padding: 16px;
+  }
+  .playerLayout .tabs {
+    height: 40px;
+  }
+  .playerLayout .inspectBody dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 765px) {
+  .viewToggle button {
+    padding: 0 9px;
+  }
+  .topbar {
+    gap: 9px;
+  }
+  .topbar .queueBtn span,
+  .topbar .collect span {
+    display: none;
+  }
+  .topbar .collect {
+    padding: 0;
+    width: 32px;
+  }
+  .queueBtn {
+    min-width: 29px;
+  }
+  .cards.size3 {
+    --tile: 212px;
+  }
+  .gridLayout {
+    gap: 9px;
+    padding: 9px;
+  }
+  .playerHeader > span:not(.avatar),
+  .playerHeader > .muted {
+    display: none;
+  }
+  .playerLayout .inspectBody dl {
+    display: flex;
+  }
+  .density {
+    display: none;
+  }
+  .trimTip {
+    display: none;
+  }
+}
+@media (max-width: 605px) {
+  :root {
+    --head: 49px;
+  }
+  .topbar {
+    gap: 7px;
+    padding-inline: 8px;
+  }
+  .search {
+    height: 33px;
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  .search input {
+    font-size: 13px;
+    text-overflow: ellipsis;
+  }
+  .viewToggle button span {
+    display: none;
+  }
+  .viewToggle button {
+    padding: 0;
+    width: 34px;
+  }
+  .titleRow {
+    height: 40px;
+    padding-inline: 12px;
+    gap: 11px;
+  }
+  .browseTabs {
+    gap: 15px;
+  }
+  .browseTabs button {
+    gap: 5px;
+    font-size: 12.5px;
+  }
+  .total {
+    font-size: 11.5px;
+  }
+  .trigger {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .trigger svg:last-child {
+    width: 11px;
+  }
+  .bulkBtn {
+    font-size: 12px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wallLayout {
+    gap: 2px;
+  }
+  .gridLayout {
+    padding: 6px;
+    gap: 6px;
+  }
+  .gridLayout .duration {
+    font-size: 10px;
+    padding: 3px 4px;
+    bottom: 5px;
+    right: 5px;
+  }
+  .cardLocale {
+    font-size: 9px;
+  }
+  .activeFilters {
+    padding: 0 10px;
+    gap: 12px;
+  }
+  .bulkRow {
+    gap: 10px;
+    padding: 5px 10px;
+  }
+  .bulkRow b {
+    font-size: 11px;
+  }
+  .bulkRow .textBtn,
+  .bulkRow .primary {
+    font-size: 12px;
+  }
+  .bulkRow .primary {
+    font-size: 0;
+    gap: 0;
+  }
+  .pager {
+    gap: 2px;
+  }
+  .pager button {
+    min-width: 25px;
+    width: 25px;
+  }
+  .playerModal {
+    height: 100dvh;
+    width: 100vw;
+    max-height: 100dvh;
+    max-width: 100vw;
+    border: none;
+    border-radius: 0;
+  }
+  .playerHeader {
+    padding-inline: 10px;
+    gap: 4px;
+  }
+  .playerHeader .avatar,
+  .playerHeader i {
+    display: none;
+  }
+  .playerHeader b {
+    font-size: 12.5px;
+  }
+  .playerHeader .iconBtn {
+    width: 30px;
+    height: 32px;
+  }
+  .remoteAction {
+    padding: 13px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .remoteAction button {
+    width: 100%;
+  }
+  .onYT {
+    left: 10px;
+    bottom: 10px;
+    padding: 8px;
+    font-size: 12px;
+  }
+  .fieldRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .formBody,
+  .sectionTitle,
+  .modalActions {
+    padding-inline: 14px;
+  }
+  .sourceControls {
+    flex-wrap: wrap;
+    margin-inline: 14px;
+  }
+  .sourceControls .popSearch {
+    flex-basis: 100%;
+    height: 32px;
+    flex-shrink: 0;
+  }
+  .sourceControls select:first-child {
+    flex: 1;
+  }
+  .sourceList {
+    padding-inline: 10px;
+  }
+  .sourceAll {
+    margin-inline: 14px;
+  }
+  .sourceLimit {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .queueDrawer {
+    width: 100vw;
+    max-width: 100vw;
+  }
+  .queueSummary,
+  .queueLimit {
+    margin-inline: 14px;
+  }
+  .jobList,
+  .jobPages {
+    padding-inline: 14px;
+  }
+  .toast {
+    width: max-content;
+    max-width: 94%;
+    font-size: 12px;
+  }
+}
+@media (max-width: 470px) {
+  .topbar .queueBtn {
+    position: relative;
+  }
+  .topbar .queueBtn b {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    font-size: 9px;
+  }
+  .bulkBtn svg,
+  .trigger svg:last-child {
+    display: none;
+  }
+  .trigger {
+    gap: 3px;
+  }
+  .sourceRow .tier {
+    font-size: 0;
+    gap: 0;
+  }
+  .sourceRow .option {
+    gap: 8px;
+  }
+  .browseTabs {
+    gap: 12px;
+  }
+  .browseTabs svg {
+    width: 14px;
+  }
+}
+@media (max-width: 365px) {
+  .titleRow {
+    padding-inline: 8px;
+    gap: 9px;
+  }
+  .browseTabs svg,
+  .trigger svg:first-child,
+  .bulkRow b {
+    display: none;
+  }
+  .topbar {
+    gap: 4px;
+    padding-inline: 5px;
+  }
+  .search svg:first-child {
+    display: none;
+  }
+  .pager {
+    gap: 0;
+  }
+  .sourceLimit {
+    gap: 2px;
+    font-size: 11px;
+  }
+  .modalActions .primary {
+    padding-inline: 8px;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .card .moreActions {
+    display: inline-flex;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 28px;
+    height: 27px;
+    background: #09090b6b;
+    filter: drop-shadow(0 1px 3px #0009);
+  }
+  .card:not(.reveal) .wallInfo,
+  .card:not(.reveal) .quickActions {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .card.reveal .moreActions {
+    left: 6px;
+    right: auto;
+    top: 6px;
+    width: 30px;
+    height: 32px;
+    background: #09090bdb;
+  }
+  .card.reveal .quickActions {
+    pointer-events: auto;
+  }
+  .card.reveal .quickActions > .iconBtn {
+    height: 32px;
+    width: 32px;
+  }
+  .card.reveal .quickActions {
+    top: 6px;
+    right: 6px;
+  }
+  .shotTile:not(.reveal) .palette {
+    height: 5px;
+  }
+  .shotTile:not(.reveal) .palette span span {
+    opacity: 0;
+  }
+  .card.reveal .wallInfo {
+    padding: 5px;
+    gap: 3px;
+  }
+  .card.reveal .wallInfo .cardTitle {
+    -webkit-line-clamp: 1;
+  }
+  .shotTile.reveal .wallInfo {
+    padding-bottom: 21px;
+  }
+  .card.reveal .badges {
+    display: none;
+  }
+  @container (max-width: 177px) {
+    .shotTile.reveal .quickActions,
+    .shotTile.reveal .moreActions {
+      top: 3px;
+    }
+    .shotTile.reveal .wallInfo {
+      gap: 1px;
+    }
+    .shotTile.reveal .gameBadge {
+      padding-block: 1px;
+    }
+    .shotTile.reveal .wallInfo .cardTitle {
+      font-size: 11px;
+    }
+  }
+}
+@container (max-width:770px) {
+  .trimLine {
+    gap: 5px;
+  }
+  .timeBox {
+    padding-inline: 6px;
+  }
+  .trimLine small,
+  .dash {
+    display: none;
+  }
+  .controls {
+    gap: 1px;
+  }
+  .trimLine .primary {
+    padding-inline: 9px;
+  }
+  .trimTip {
+    font-size: 10.5px;
+  }
+}
+@container (max-width:640px) {
+  .trimLine {
+    display: grid;
+    grid-template-columns: repeat(3, 28px) minmax(76px, 1fr) minmax(125px, 1.3fr);
+    gap: 7px;
+  }
+  .trimLine .timeBox:first-child {
+    grid-column: 1/5;
+  }
+  .trimLine .timeBox {
+    justify-content: space-between;
+  }
+  .trimLine .spacer,
+  .trimTip,
+  .controls .bookmark span {
+    display: none;
+  }
+  .trimLine .timeBox input {
+    width: 12ch;
+  }
+  .trimPanel {
+    padding: 8px 10px;
+  }
+  .transport {
+    padding-inline: 8px;
+  }
+  .clock {
+    font-size: 11px;
+    margin-left: 4px;
+  }
+  .controls .bookmark {
+    padding: 5px;
+  }
+  .controls select {
+    font-size: 11px;
+    padding: 2px;
+  }
+  .currentPalette button {
+    font-size: 11px;
+  }
+  .shots {
+    padding-inline: 10px;
+  }
+  .currentPalette {
+    margin-inline: -10px;
+    height: 25px;
+  }
+  .shotHeading {
+    height: 36px;
+  }
+  .shotHeading .textBtn {
+    font-size: 0;
+    gap: 0;
+  }
+  .shotHeading > div {
+    gap: 15px;
+  }
+  .shotHeading .textBtn svg {
+    height: 17px;
+    width: 17px;
+  }
+  .shotStrip button {
+    height: 57px;
+  }
+  .scanSettings {
+    padding-inline: 9px;
+    gap: 6px;
+  }
+}
+@container (max-width:452px) {
+  .clock {
+    font-size: 0;
+    display: inline-flex;
+    align-items: center;
+  }
+  .clock span {
+    font-size: 11.5px;
+  }
+  .controls .iconBtn {
+    width: 27px;
+  }
+  .currentPalette button {
+    font-size: 10px;
+  }
+  .shotHeading strong,
+  .shotHeading strong span {
+    font-size: 11.5px;
+  }
+}
+@container (max-width:359px) {
+  .controls .iconBtn {
+    width: 24px;
+  }
+  .controls .bookmark {
+    padding-inline: 3px;
+  }
+  .controls {
+    gap: 0;
+  }
+  .trimLine {
+    grid-template-columns: repeat(3, 26px) minmax(70px, 1fr) minmax(106px, 1.25fr);
+    gap: 4px;
+  }
+  .timeBox {
+    gap: 2px;
+    padding-inline: 5px;
+  }
+  .trimLine .timeBox input {
+    font-size: 11.5px;
+  }
+  .trimLine .primary {
+    padding-inline: 4px;
+  }
+  .shotHeading > div {
+    gap: 10px;
+  }
+  .shotHeading strong {
+    gap: 3px;
+  }
+  .currentPalette button {
+    font-size: 9px;
+  }
+}
