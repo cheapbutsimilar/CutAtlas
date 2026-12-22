@@ -4,15 +4,22 @@
 
 - [브라우저 열기](http://127.0.0.1:8765/) · [API 문서](http://127.0.0.1:8765/docs) · [수집 출처](games.yaml)
 - [출처 확장·분류·LLM 설정](docs/configuration.md) · [실제 검증 기록](docs/verification.md)
+- [공개 정적 카탈로그](https://cheapbutsimilar.github.io/CutAtlas/) — 설치 없이 2,143건을 둘러보는 GitHub Pages 화면
+
+## 공개 정적 카탈로그
+
+설치 없이 웹에서 색인 2,143건을 검색·필터·정렬하고 Wall View와 Card Grid로 둘러볼 수 있습니다. 영상 상세는 YouTube 임베드와 `YouTube에서 열기` 링크만 제공하는 읽기 전용 화면입니다. 다운로드, 샷 분석, 클립 내보내기, 북마크, 분류 편집은 로컬 앱에서만 동작합니다.
+
+`.github/workflows/pages.yml`이 `python -m tools.build_static`으로 `web/public/catalog.json`과 `config.json`을 만들고 `VITE_STATIC_MODE=1 VITE_BASE=/CutAtlas/`로 빌드해 GitHub Pages에 올립니다.
 
 ## GitHub에서 설치
 
 저장소 최상단의 `catalog.json`은 9개 게임, 영상 2,143건의 색인 사본입니다. 앱이 수집과 편집에 사용하는 `data/`는 Git에서 제외됩니다. 색인에 저장된 다운로드·샷 경로는 원래 PC의 상대 경로입니다. 영상, 샷 이미지, 개인 DB, 북마크 메모, 작업 기록은 저장소에 포함되지 않습니다.
 
-아래 설치 명령은 GitHub CLI에 저장소 접근 권한이 있는 계정으로 로그인한 상태에서 실행합니다. 필요한 Python, Node.js, FFmpeg 버전과 설치 명령은 아래에 있습니다.
+아래 설치 명령은 Git이 설치된 PowerShell에서 실행합니다. 필요한 Python, Node.js, FFmpeg 버전과 설치 명령은 아래에 있습니다.
 
 ```powershell
-gh.exe repo clone cheapbutsimilar/CutAtlas
+git clone https://github.com/cheapbutsimilar/CutAtlas.git
 Set-Location -LiteralPath .\CutAtlas
 powershell.exe -NoProfile -File .\setup.ps1
 .\.venv\Scripts\python.exe -m tools.restore_catalog

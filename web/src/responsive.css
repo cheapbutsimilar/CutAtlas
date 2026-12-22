@@ -181,7 +181,8 @@
     overflow: visible;
   }
   .movie,
-  .remotePoster {
+  .remotePoster,
+  .embedWrap {
     aspect-ratio: 16/9;
     flex: none;
     max-height: 58dvh;
@@ -370,7 +371,8 @@
     flex-wrap: wrap;
     gap: 10px;
   }
-  .remoteAction button {
+  .remoteAction button,
+  .remoteAction .onYTLink {
     width: 100%;
   }
   .onYT {

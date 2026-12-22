@@ -20,8 +20,10 @@ import {
   cardKey,
   fmt,
   poster,
+  posterFallback,
   regions,
   shotImage,
+  STATIC_MODE,
   tiers,
   time,
 } from './api'
@@ -288,7 +290,20 @@ export function VideoCard({
               {game.name}
             </span>
           ) : (
-            <img src={thumb} loading="lazy" decoding="async" onError={() => setError(true)} alt="" />
+            <img
+              src={thumb}
+              loading="lazy"
+              decoding="async"
+              onError={(e) => {
+                const fallback = posterFallback(v.youtube_id)
+                if (fallback && e.currentTarget.getAttribute('src') !== fallback) {
+                  e.currentTarget.src = fallback
+                  return
+                }
+                setError(true)
+              }}
+              alt=""
+            />
           )}
           {local && !blocked && !checking && <Preview item={v} active={hover} />}
           {overlay}
@@ -321,39 +336,42 @@ export function VideoCard({
                 <VolumeX size={13} />
               </span>
             )}
-            <IconButton
-              label={
-                shot
-                  ? shot.marked
-                    ? '샷 북마크 보기'
-                    : '이 샷 북마크'
-                  : marked
-                    ? '북마크 보기'
-                    : '영상 북마크'
-              }
-              onClick={pin}
-            >
-              <Bookmark size={15} fill={marked ? 'currentColor' : 'none'} />
-            </IconButton>
-            {local ? (
-              <a
-                className="iconBtn"
-                href={'/api/videos/' + v.youtube_id + '/media?save=true'}
-                aria-label="원본 저장"
-                title="원본 저장"
-              >
-                <Download size={15} />
-              </a>
-            ) : (
+            {!STATIC_MODE && (
               <IconButton
-                label={queued ? '다운로드 대기 중' : '다운로드 대기열에 추가'}
-                className="cardAction"
-                disabled={queued}
-                onClick={download}
+                label={
+                  shot
+                    ? shot.marked
+                      ? '샷 북마크 보기'
+                      : '이 샷 북마크'
+                    : marked
+                      ? '북마크 보기'
+                      : '영상 북마크'
+                }
+                onClick={pin}
               >
-                {queued ? <LoaderCircle size={16} className="spin" /> : <Download size={16} />}
+                <Bookmark size={15} fill={marked ? 'currentColor' : 'none'} />
               </IconButton>
             )}
+            {!STATIC_MODE &&
+              (local ? (
+                <a
+                  className="iconBtn"
+                  href={'/api/videos/' + v.youtube_id + '/media?save=true'}
+                  aria-label="원본 저장"
+                  title="원본 저장"
+                >
+                  <Download size={15} />
+                </a>
+              ) : (
+                <IconButton
+                  label={queued ? '다운로드 대기 중' : '다운로드 대기열에 추가'}
+                  className="cardAction"
+                  disabled={queued}
+                  onClick={download}
+                >
+                  {queued ? <LoaderCircle size={16} className="spin" /> : <Download size={16} />}
+                </IconButton>
+              ))}
             <IconButton
               label={shot ? '이 시각에서 열기' : local ? '샷 ' + v.shot_count + '개 보기' : '영상 열기'}
               onClick={open}

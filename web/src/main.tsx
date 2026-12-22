@@ -50,6 +50,7 @@ import {
   request,
   scopes,
   sorts,
+  STATIC_MODE,
   toggle,
 } from './api'
 import Sidebar from './Sidebar'
@@ -171,9 +172,10 @@ function App() {
     request<Stats>('stats')
       .then(setStats)
       .catch((e) => setError(message(e)))
-    void syncQueue()
+    if (!STATIC_MODE) void syncQueue()
   }, [revision, syncQueue])
   useEffect(() => {
+    if (STATIC_MODE) return
     const id = setInterval(syncQueue, active || task === 'queue' ? 1250 : 9000)
     return () => clearInterval(id)
   }, [syncQueue, active, task])
@@ -450,7 +452,7 @@ function App() {
                 }
               }}
               aria-label="영상 검색"
-              placeholder="제목, 캐릭터, 태그, 메모 검색"
+              placeholder={STATIC_MODE ? '제목, 캐릭터, 태그 검색' : '제목, 캐릭터, 태그, 메모 검색'}
               maxLength={180}
             />
             {query ? (
@@ -482,21 +484,25 @@ function App() {
               <span>Card Grid</span>
             </button>
           </div>
-          <i className="divider" />
-          <button
-            className={'queueBtn ' + (active ? 'active' : '')}
-            onClick={() => setTask('queue')}
-            title="작업 대기열"
-            aria-label="작업 대기열"
-          >
-            <ListVideo size={19} />
-            <span>대기열</span>
-            {queue.paused ? <b>정지</b> : active > 0 && <b>{active}</b>}
-          </button>
-          <button className="primary collect" onClick={() => setTask('index')} aria-label="영상 수집">
-            <Plus size={17} strokeWidth={2.4} />
-            <span>영상 수집</span>
-          </button>
+          {!STATIC_MODE && (
+            <>
+              <i className="divider" />
+              <button
+                className={'queueBtn ' + (active ? 'active' : '')}
+                onClick={() => setTask('queue')}
+                title="작업 대기열"
+                aria-label="작업 대기열"
+              >
+                <ListVideo size={19} />
+                <span>대기열</span>
+                {queue.paused ? <b>정지</b> : active > 0 && <b>{active}</b>}
+              </button>
+              <button className="primary collect" onClick={() => setTask('index')} aria-label="영상 수집">
+                <Plus size={17} strokeWidth={2.4} />
+                <span>영상 수집</span>
+              </button>
+            </>
+          )}
         </header>
         <div className="titleRow">
           <div className="browseTabs" role="group" aria-label="탐색 단위">
@@ -504,17 +510,19 @@ function App() {
               <Film size={15} />
               영상{!shots && <b className="total">{fmt(data?.total ?? 0)}</b>}
             </button>
-            <button aria-label="추출 샷" aria-pressed={shots} onClick={() => changeLayout('wall', true)}>
-              <Image size={15} />
-              추출 샷{shots && <b className="total">{fmt(data?.total ?? 0)}</b>}
-            </button>
+            {!STATIC_MODE && (
+              <button aria-label="추출 샷" aria-pressed={shots} onClick={() => changeLayout('wall', true)}>
+                <Image size={15} />
+                추출 샷{shots && <b className="total">{fmt(data?.total ?? 0)}</b>}
+              </button>
+            )}
           </div>
           <h1 className="srOnly">
             {scope === 'total' ? '전체' : scopes[scope]} {shots ? '추출 샷' : '영상'}{' '}
             {fmt(data?.total ?? 0)}개
           </h1>
           <span className="spacer" />
-          {!shots && (
+          {!shots && !STATIC_MODE && (
             <button
               className={'textBtn bulkBtn ' + (bulk ? 'highlight' : '')}
               onClick={() => {
@@ -537,20 +545,22 @@ function App() {
           >
             {(close) => (
               <div className="optionList">
-                {Object.entries(sorts).map(([key, value]) => (
-                  <button
-                    className={'option ' + (sort === key ? 'highlight' : '')}
-                    key={key}
-                    onClick={() => {
-                      setPage(0)
-                      setSort(key)
-                      close()
-                    }}
-                  >
-                    {value}
-                    {sort === key && <Check size={15} />}
-                  </button>
-                ))}
+                {Object.entries(sorts)
+                  .filter(([key]) => !STATIC_MODE || key !== 'local')
+                  .map(([key, value]) => (
+                    <button
+                      className={'option ' + (sort === key ? 'highlight' : '')}
+                      key={key}
+                      onClick={() => {
+                        setPage(0)
+                        setSort(key)
+                        close()
+                      }}
+                    >
+                      {value}
+                      {sort === key && <Check size={15} />}
+                    </button>
+                  ))}
               </div>
             )}
           </Dropdown>
@@ -580,7 +590,7 @@ function App() {
             <button onClick={() => update({})}>모두 지우기</button>
           </div>
         )}
-        {bulk && (
+        {bulk && !STATIC_MODE && (
           <div className="bulkRow">
             <button
               className="textBtn"

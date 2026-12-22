@@ -411,6 +411,29 @@
   line-height: 1.5;
   word-break: keep-all;
 }
+.embedWrap {
+  position: relative;
+  flex: 1 0 180px;
+  background: #000;
+  overflow: hidden;
+}
+.embedWrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.onYTLink {
+  flex: none;
+  text-decoration: none;
+  min-height: 34px;
+  padding: 0 14px;
+}
+.onYTLink:hover {
+  color: var(--bg);
+}
 .inlineProgress,
 .inlineNotice {
   display: flex;

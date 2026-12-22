@@ -34,6 +34,7 @@ import {
   nameFor,
   regions,
   scopes,
+  STATIC_MODE,
   tiers,
   toggle,
   tones,
@@ -233,7 +234,9 @@ export default function Sidebar({
     sub_type: [...new Set((filters.category || []).flatMap((c) => config.subtypes[c] ?? []))],
     tone: Object.keys(tones),
   }
-  const fields: Filter[] = ['category', 'character', 'tag', 'tone', 'source_tier', 'locale', 'downloaded']
+  const fields: Filter[] = STATIC_MODE
+    ? ['category', 'character', 'tag', 'source_tier', 'locale']
+    : ['category', 'character', 'tag', 'tone', 'source_tier', 'locale', 'downloaded']
   if (filters.category?.length) fields.splice(1, 0, 'sub_type')
   const pick = (field: Filter, key: string, replace = false) => {
     const next = { ...filters }
@@ -257,7 +260,7 @@ export default function Sidebar({
     <aside className="sidebar" aria-label="라이브러리 필터">
       <div className="brandRow">
         <button className="brand" onClick={reset} title="CutAtlas">
-          <img src="/mark.svg" alt="" />
+          <img src={import.meta.env.BASE_URL + 'mark.svg'} alt="" />
           CutAtlas
         </button>
         <IconButton className="collapseBtn" label="사이드바 접기" onClick={collapse}>
@@ -269,37 +272,41 @@ export default function Sidebar({
       </div>
       <div className="sideScroll">
         <nav className="navigation" aria-label="라이브러리">
-          {(Object.keys(nav) as (keyof typeof nav)[]).map((key) => {
-            const Glyph = nav[key]
-            return (
-              <button
-                key={key}
-                className={'navRow ' + (scope === key ? 'selected' : '')}
-                aria-pressed={scope === key}
-                onClick={() => go(key)}
-              >
-                <Glyph size={16} />
-                <span>{scopes[key]}</span>
-                <small>{stats ? fmt(stats[key]) : '—'}</small>
-              </button>
-            )
-          })}
-          <button
-            className="navRow localOnly"
-            role="switch"
-            aria-checked={local}
-            title="다운로드된 영상만 보기"
-            aria-label="로컬 전용"
-            onClick={() => pick('downloaded', '1')}
-          >
-            <HardDrive size={16} />
-            <span>로컬 전용</span>
-            <small>
-              {fmt(facets.downloaded?.['1'] ?? 0)}
-              {shots ? ' 샷' : ''}
-            </small>
-            <span className="switch" />
-          </button>
+          {(Object.keys(nav) as (keyof typeof nav)[])
+            .filter((key) => !STATIC_MODE || key === 'total')
+            .map((key) => {
+              const Glyph = nav[key]
+              return (
+                <button
+                  key={key}
+                  className={'navRow ' + (scope === key ? 'selected' : '')}
+                  aria-pressed={scope === key}
+                  onClick={() => go(key)}
+                >
+                  <Glyph size={16} />
+                  <span>{scopes[key]}</span>
+                  <small>{stats ? fmt(stats[key]) : '—'}</small>
+                </button>
+              )
+            })}
+          {!STATIC_MODE && (
+            <button
+              className="navRow localOnly"
+              role="switch"
+              aria-checked={local}
+              title="다운로드된 영상만 보기"
+              aria-label="로컬 전용"
+              onClick={() => pick('downloaded', '1')}
+            >
+              <HardDrive size={16} />
+              <span>로컬 전용</span>
+              <small>
+                {fmt(facets.downloaded?.['1'] ?? 0)}
+                {shots ? ' 샷' : ''}
+              </small>
+              <span className="switch" />
+            </button>
+          )}
         </nav>
         <div className="railTools">
           <span>필터 {selected > 0 && <b>{selected}</b>}</span>
@@ -373,7 +380,15 @@ export default function Sidebar({
       <div className="storage">
         <HardDrive size={15} />
         <span>
-          {stats ? (
+          {STATIC_MODE ? (
+            stats ? (
+              <>
+                <b>{fmt(stats.total)}</b> 정적 카탈로그
+              </>
+            ) : (
+              '연결 중'
+            )
+          ) : stats ? (
             <>
               <b>{(stats.free / 1024 ** 3).toFixed(1)} GB</b> 여유
             </>
@@ -383,7 +398,8 @@ export default function Sidebar({
         </span>
         <a
           className="iconBtn"
-          href="/api/catalog"
+          href={STATIC_MODE ? import.meta.env.BASE_URL + 'catalog.json' : '/api/catalog'}
+          download={STATIC_MODE ? 'catalog.json' : undefined}
           title="catalog.json 내보내기"
           aria-label="카탈로그 내보내기"
         >

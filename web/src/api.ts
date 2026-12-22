@@ -1,3 +1,6 @@
+import { STATIC_MODE, staticRequest } from './staticApi'
+
+export { STATIC_MODE }
 export type Dict<T = string> = Record<string, T>
 export type Game = { id: string; name: string; english: string; avatar: string }
 export type Source = {
@@ -17,6 +20,7 @@ export type Config = {
   tags: Dict
   sources: Source[]
   aliases: Dict<Dict<string[]>>
+  gameAliases?: Dict<string[]>
 }
 export type Stats = {
   games: Dict<number>
@@ -45,6 +49,8 @@ export type Video = {
   tags: string[]
   method: string
   downloaded_path: string | null
+  downloaded_at?: string | null
+  added_at?: string | null
   shot_count: number
   shot_path: string | null
   width: number | null
@@ -230,7 +236,11 @@ export function time(value: number | null, fine = false) {
 }
 export const toggle = (list: string[], id: string) =>
   list.includes(id) ? list.filter((x) => x !== id) : [...list, id]
-export const poster = (id: string) => '/api/videos/' + id + '/poster'
+// The static catalog has no media cache, so posters come straight from YouTube's thumbnail host.
+export const poster = (id: string) =>
+  STATIC_MODE ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '/api/videos/' + id + '/poster'
+export const posterFallback = (id: string) =>
+  STATIC_MODE ? 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg' : null
 export const cardKey = (v: Video) => v.youtube_id + (v.shot ? ':' + v.shot.index : '')
 export const shotImage = (id: string, shot: Shot, scan?: string) =>
   '/api/videos/' + id + '/shots/' + shot.file + '?scan=' + (scan ?? '')
@@ -241,6 +251,7 @@ export async function request<T>(
   method?: string,
   signal?: AbortSignal
 ): Promise<T> {
+  if (STATIC_MODE) return staticRequest<T>(path, body, method, signal)
   const r = await fetch('/api/' + path, {
     method: method ?? (body !== undefined ? 'POST' : 'GET'),
     signal,

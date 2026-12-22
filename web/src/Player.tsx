@@ -43,6 +43,7 @@ import {
   regions,
   request,
   shotImage,
+  STATIC_MODE,
   subtypes,
   time,
 } from './api'
@@ -889,14 +890,27 @@ export default function Player({
         <div className={'playerLayout ' + (inspecting ? '' : 'cinemaOnly')}>
           <main className="viewer">
             {!local ? (
-              <div className="remotePoster">
-                <img src={poster(id)} alt={item.title} />
-                <a href={item.url} target="_blank" rel="noreferrer" className="onYT">
-                  <Play size={18} fill="currentColor" />
-                  YouTube에서 재생
-                  <ExternalLink size={14} />
-                </a>
-              </div>
+              STATIC_MODE ? (
+                <div className="embedWrap">
+                  <iframe
+                    className="embed"
+                    src={'https://www.youtube.com/embed/' + id}
+                    title={item.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                </div>
+              ) : (
+                <div className="remotePoster">
+                  <img src={poster(id)} alt={item.title} />
+                  <a href={item.url} target="_blank" rel="noreferrer" className="onYT">
+                    <Play size={18} fill="currentColor" />
+                    YouTube에서 재생
+                    <ExternalLink size={14} />
+                  </a>
+                </div>
+              )
             ) : (
               <>
                 <div className="movie">
@@ -1016,7 +1030,7 @@ export default function Player({
                 </section>
               </>
             )}
-            {!local && (
+            {!local && !STATIC_MODE && (
               <div className="remoteAction">
                 <div>
                   <b>로컬에 보관</b>
@@ -1026,6 +1040,19 @@ export default function Player({
                   {waiting ? <LoaderCircle className="spin" size={17} /> : <Download size={17} />}
                   {waiting ? '대기열에 추가됨' : '다운로드'}
                 </button>
+              </div>
+            )}
+            {!local && STATIC_MODE && (
+              <div className="remoteAction staticAction">
+                <div>
+                  <b>YouTube에서 열기</b>
+                  <p>정적 카탈로그는 YouTube 임베드로 재생합니다. 원본 화질과 설명은 YouTube에서 확인하세요.</p>
+                </div>
+                <a className="primary onYTLink" href={item.url} target="_blank" rel="noreferrer">
+                  <Play size={16} fill="currentColor" />
+                  YouTube에서 열기
+                  <ExternalLink size={14} />
+                </a>
               </div>
             )}
             {waiting && (
@@ -1052,11 +1079,13 @@ export default function Player({
           <aside className="inspector">
             <div className="tabs">
               {(
-                [
-                  ['info', '정보'],
-                  ['marks', '북마크 ' + item.bookmarks.length],
-                  ['clips', '클립 ' + item.clips.length],
-                ] as [Tab, string][]
+                (STATIC_MODE
+                  ? [['info', '정보']]
+                  : [
+                      ['info', '정보'],
+                      ['marks', '북마크 ' + item.bookmarks.length],
+                      ['clips', '클립 ' + item.clips.length],
+                    ]) as [Tab, string][]
               ).map(([k, v]) => (
                 <button key={k} className={tab === k ? 'chosen' : ''} onClick={() => setTab(k)}>
                   {v}
@@ -1116,10 +1145,12 @@ export default function Player({
                     ))}
                     {!item.tags.length && <small className="muted">지정한 태그 없음</small>}
                   </div>
-                  <button className="secondary stretch" onClick={() => setEditing(true)}>
-                    <Pencil size={15} />
-                    분류 편집
-                  </button>
+                  {!STATIC_MODE && (
+                    <button className="secondary stretch" onClick={() => setEditing(true)}>
+                      <Pencil size={15} />
+                      분류 편집
+                    </button>
+                  )}
                   {local && (
                     <a className="textBtn stretch" href={base + '/media?save=true'}>
                       <ArrowDownToLine size={15} />
