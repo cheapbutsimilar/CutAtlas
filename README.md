@@ -295,3 +295,11 @@ Pop-Location
 ```
 
 브라우저 테스트는 설치된 Chrome과 18876 포트를 사용합니다. Edge를 사용하려면 `$env:CUTATLAS_TEST_BROWSER = 'msedge'`를 먼저 설정하세요. 테스트와 벤치마크는 별도 임시 보관함에서 실행합니다. React 소스를 수정할 때는 `web`에서 `npm.cmd run dev`를 실행하고, 완료 후 `npm.cmd run build`로 로컬 서버용 빌드를 갱신하세요.
+
+## License
+
+이 저장소의 소스 코드는 [MIT License](LICENSE)로 제공됩니다.
+
+`catalog.json`과 `games.yaml`에 담긴 YouTube 메타데이터(영상 제목, 채널명, 원본 URL 등), 게임 명칭, 그리고 연결된 제3자 영상·썸네일은 각 소유자의 권리이며 MIT 라이선스가 적용되지 않습니다. 공개 정적 카탈로그는 해당 영상을 YouTube 임베드와 원본 링크로만 보여줍니다.
+
+프런트엔드에 번들된 제3자 패키지와 글꼴의 라이선스 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다.
